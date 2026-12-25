@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 – Better headlights and horns
+- Headlights now light up the ground, hills and walls ahead of the car. The see-through triangles are gone.
+- New horn sounds, different for each car.
+
 ## 1.3.0 – Crash explosions
 - Cars now explode when they hit a wall at about 80 km/h or more. The blast starts a fire, breaks nearby blocks, and throws off the wheels and engine.
 - Hits below that speed no longer damage the car.

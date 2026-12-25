@@ -26,6 +26,23 @@ def engine(e, rpm, sec=2.4, load=1.0):
         t = np.arange(n)/SR; f = round((2600+rpm*.55)*n/SR)*SR/n; y += E['turbo']*np.sin(2*np.pi*f*t+.6*np.sin(2*np.pi*round(5*n/SR)/n*np.arange(n)))*min(1.2, rpm/5000)
         w = np.fft.irfft(np.fft.rfft(noise(n))*np.exp(-((np.fft.rfftfreq(n,1/SR)-f)/500)**2), n); y += E['turbo']*.8*w/w.std()*min(1, rpm/5000)
     return y
+# notes in Hz (whole numbers over a 2 s loop keep it seamless), then resonances of the trumpet: (centre, width, dB)
+HORN = dict(tempesta=dict(notes=(440,554), res=((900,500,5),(2300,900,7),(3900,900,1)), fall=7.5),        # bright twin trumpets
+            strale=dict(notes=(392,494,587), res=((800,450,5),(1900,800,7),(3300,900,2)), fall=8.5),       # three racing air horns
+            corvus=dict(notes=(311,392), res=((600,350,6),(1500,700,6),(2600,800,0)), fall=9.5))          # deep and mellow
+def horn(notes, res, fall):
+    """Horn trumpets: a full overtone series shaped by the trumpet's resonances, slightly unsteady like a real diaphragm, with a short echo."""
+    n = 2*SR; t = np.arange(n)/SR; r = np.random.default_rng(int(notes[0])); y = np.zeros(n)
+    wob = lambda hz, k: sum(r.standard_normal()*np.sin(2*np.pi*(m/2)*t+r.uniform(0,6.28)) for m in range(1, int(hz*2)))/hz**.5*k      # smooth, loops with the sound
+    for f0 in notes:
+        ph = 2*np.pi*f0*t+wob(9, .10); x = np.zeros(n)
+        for k in range(1, int(9500/f0)+1):
+            f = f0*k; db = -fall*max(0, np.log2(f/700))+sum(g*np.exp(-((f-c)/w)**2) for c, w, g in res)+r.uniform(-1.5,1.5)-(3 if k == 1 else 0)
+            x += 10**(db/20)*np.sin(k*ph+np.pi*k*k/12)
+        y += x/x.std()*(1+wob(14, .025))
+    y /= y.std(); w = np.fft.irfft(np.fft.rfft(r.standard_normal(n))*np.exp(-((np.fft.rfftfreq(n,1/SR)-2200)/1500)**2), n); y += .03*w/w.std()
+    e = np.zeros(n); m = int(.11*SR); e[:m] = r.standard_normal(m)*np.exp(-np.arange(m)/(.028*SR)); e[:int(.004*SR)] = 0; e /= np.sqrt((e**2).sum()); e[0] = 1/.28; f = np.fft.rfftfreq(n,1/SR)
+    y = np.fft.irfft(np.fft.rfft(y)*np.fft.rfft(e)/(1+(f/6500)**4), n); i = np.argmin(np.abs(y[:4000])+np.abs(np.roll(y,1)[:4000])); return np.tanh(np.roll(y,-i)/y.std()*.55)
 def sweep(e, f, sec):
     """Engine note following rpm curve f(0..1)."""
     base = engine(e, 3000, 3); n = int(sec*SR); r = np.array([f(i/n) for i in range(0, n, 64)]); r = np.interp(np.arange(n), np.arange(0, n, 64), r)/3000; p = np.cumsum(r) % len(base)
@@ -41,7 +58,7 @@ if __name__ == '__main__':
     n = int(1.0*SR); t = np.arange(n)/SR; k = 9; ph = (t*k) % 1; f = round(230)*1.; crank = (np.sin(2*np.pi*f*t)+.5*np.sin(4*np.pi*f*t)+.3*np.sin(6*np.pi*f*t))*(.45+.55*np.sin(np.pi*ph)**2)+.35*np.fft.irfft(np.fft.rfft(noise(n))*band(n,[(900,2,2)],.5),n)*np.sin(np.pi*ph)**2; save('crank', crank, .55)
     n = int(.5*SR); w = filt(noise(n),900,7000)*env_(n,.012,.13); save('blowoff', w, .55)
     n = int(.12*SR); save('shift', filt(noise(n),300,3500)*env_(n,.001,.014)+.5*np.sin(2*np.pi*160*np.arange(n)/SR)*env_(n,.001,.02), .6)
-    n = SR; t = np.arange(n)/SR; h = sum(np.sign(np.sin(2*np.pi*q*t))*.5+np.sin(2*np.pi*q*t) for q in (415,523)); save('horn', np.fft.irfft(np.fft.rfft(h)/(1+(np.fft.rfftfreq(n,1/SR)/3200)**2), n), .7)
+    for c in HORN: save('horn_'+c, horn(**HORN[c]), .8)
     n = int(.9*SR); t = np.arange(n)/SR; o = filt(noise(n),500,4000)*env_(n,.001,.018)*1.2+.12*np.sin(2*np.pi*(180+90*t)*t)*np.minimum(1,t*8)*np.maximum(0,1-t/.9)+.10*filt(noise(n),200,1500)*np.maximum(0,1-t/.8); save('door_open', o, .5)
     n = int(.55*SR); t = np.arange(n)/SR; c = np.sin(2*np.pi*78*t)*env_(n,.002,.07)*1.4+filt(noise(n),90,900)*env_(n,.002,.05)*1.2+filt(noise(n),1200,5000)*env_(n,.001,.012)*.5; save('door_close', c, .75)
     n = int(.05*SR); save('blinker', filt(noise(n),1500,7000)*env_(n,.0005,.004), .35)

@@ -1196,9 +1196,7 @@
        1
       ],
       "flareHeight": 0.9,
-      "flareWidth": 0.9,
-      "beamDiameter": 6,
-      "beamLength": 14
+      "flareWidth": 0.9
      }
     ]
    },
@@ -1413,9 +1411,7 @@
        1
       ],
       "flareHeight": 0.9,
-      "flareWidth": 0.9,
-      "beamDiameter": 6,
-      "beamLength": 14
+      "flareWidth": 0.9
      }
     ]
    },
@@ -1664,7 +1660,7 @@
   ],
   "sounds": [
    {
-    "name": "apexsc:horn",
+    "name": "apexsc:horn_corvus",
     "looping": true,
     "activeAnimations": [
      {

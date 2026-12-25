@@ -52,7 +52,7 @@ def vehicle(n, C):
             o = q+side; assert o in O, (n, o)
             anim.append(dict(objectName=o, animations=blink)); lights.append(light(o, 'FF8A00', blink, [flare(f(o), [0,0,1 if 'nf' in o else -1], .45)]))
         o = 'light_drl_'+side; lights.append(light(o, 'F2F7FF', [tr('running_light',(0,1,0)), tr('headlight',(0,1,0),hi=1)], [flare(front(o), [0,0,1], .35)]))
-        o = 'light_head_'+side; lights.append(light(o, 'F4F8FF', [vis('headlight')], [flare(front(o), [0,0,1], .9, (6,14))]))
+        o = 'light_head_'+side; lights.append(light(o, 'F4F8FF', [vis('headlight')], [flare(front(o), [0,0,1], .9)]))
         o = 'light_tail_'+side; lights.append(light(o, 'FF1408', [tr('running_light',(0,.45,0)), tr('headlight',(0,.0001,0)), tr('brake',(0,1,0),hi=1)], [flare(back(o), [0,0,-1], .5)]))
         o = 'light_brake_core_'+side
         if o in O: lights.append(light(o, 'FF1408', [tr('brake',(0,1,0),hi=1)], [flare(back(o), [0,0,-1], .55)]))
@@ -106,7 +106,7 @@ def vehicle(n, C):
      customKeybinds=[dict(name='Left Door', keyIndex=1, action=dict(action='toggle', variable='door_left')), dict(name='Right Door', keyIndex=2, action=dict(action='toggle', variable='door_right'))],
      rendering=dict(modelType='obj', customVariables=['door_left','door_right'], animatedObjects=anim, lightObjects=lights,
       textObjects=[dict(pos=r4((0, py*SC+.050, pz*SC-.006)), rot=[0,180,0], scale=.20, fieldName='License Plate', defaultText='APEX 001', maxLength=8, color='15181C', lightsUp=True)],
-      sounds=[dict(name=f'{ID}:horn', looping=True, activeAnimations=[vis('horn')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('left_turn_signal'), vis('0_9_9_cycle')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('right_turn_signal'), vis('0_9_9_cycle')])], particles=parts_))
+      sounds=[dict(name=f'{ID}:horn_{n}', looping=True, activeAnimations=[vis('horn')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('left_turn_signal'), vis('0_9_9_cycle')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('right_turn_signal'), vis('0_9_9_cycle')])], particles=parts_))
     dump(f'{A}/jsondefs/vehicles/{n}.json', d); return d
 
 # ------------------------------------------------------------------ parts

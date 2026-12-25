@@ -43,6 +43,7 @@ import minecrafttransportsimulator.entities.instances.*; import minecrafttranspo
    case "tex": log("tex "+mc.getTextureManager().getTexture(net.minecraft.resources.Identifier.fromNamespaceAndPath("apexsc","textures/fonts/apex/unicode_page_04.png")).getClass().getSimpleName()); break;
    case "boom": { if(sv!=null&&sv.isValid&&boomT++<400){ q.addFirst("boom "+a[1]); return; } log("boom after "+boomT+" ticks valid "+sv.isValid+" pos "+sv.position+" v "+sv.velocity*72); boomT=0; for(int i=5;i>=0;i--) q.addFirst("shot "+a[1]+i); break; }
    case "hp": log("hp "+mc.player.getHealth()+" dead "+mc.player.isDeadOrDying()+" screen "+(mc.screen==null?"-":mc.screen.getClass().getSimpleName())); break;
+   case "lights": { int n=0,srvn=0; var P=mc.player.blockPosition(); for(var b:net.minecraft.core.BlockPos.betweenClosed(P.offset(-50,-20,-50),P.offset(50,20,50))) { if(mc.level.getBlockState(b).is(net.minecraft.world.level.block.Blocks.LIGHT)) n++; if(srv.getLevel(mc.level.dimension()).getBlockState(b).is(net.minecraft.world.level.block.Blocks.LIGHT)) srvn++; } log("lights client "+n+" server "+srvn); break; }
    case "pos": { var v=cv(); log("pos "+v.position+" ang "+v.orientation.angles); break; }
    case "fps": log("fps "+mc.getFps()); break;
    case "shot": net.minecraft.client.Screenshot.grab(mc.gameDirectory,a[1]+".png",mc.getMainRenderTarget(),1,c->{}); wait=2; break;
