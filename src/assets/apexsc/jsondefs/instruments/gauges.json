@@ -1,0 +1,1871 @@
+{
+ "general": {
+  "name": "Driving Panel",
+  "description": "Shown along the bottom of the screen while driving.",
+  "materialLists": [
+   [
+    "minecraft:iron_ingot:1",
+    "minecraft:glass_pane:1",
+    "minecraft:redstone:2"
+   ]
+  ]
+ },
+ "textureName": "instruments.png",
+ "components": [
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     34.5,
+     700
+    ],
+    "scale": 3,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFFFFF",
+    "lightsUp": true,
+    "renderPosition": 0
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     10.5,
+     700
+    ],
+    "scale": 3,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFFFFF",
+    "lightsUp": true,
+    "renderPosition": 0
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     -13.5,
+     700
+    ],
+    "scale": 3,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFFFFF",
+    "lightsUp": true,
+    "renderPosition": 0
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -179.7,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.0146,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -164.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.0563,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -148.5,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.0979,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -132.9,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.1396,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -117.3,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.1812,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -101.7,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.2229,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -86.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.2646,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -70.5,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.3062,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -54.9,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.3479,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -39.3,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.3896,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -23.7,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.4312,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -8.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.4729,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     7.5,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.5146,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     23.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.5563,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     38.7,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.5979,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     54.3,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "EAF2FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.6396,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     69.9,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB428",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.6813,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     85.5,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB428",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.7229,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     101.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB428",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.7646,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     116.7,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB428",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.8063,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     132.3,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB428",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.8479,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     147.9,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF3020",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.8896,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     163.5,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF3020",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.9313,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     179.1,
+     29.75,
+     702
+    ],
+    "scale": 0.905,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e4\u00e5",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF3020",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_rpm_percent_1",
+     "clampMin": 0.9729,
+     "clampMax": 99
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     -132,
+     11,
+     704
+    ],
+    "scale": 4.4,
+    "fontName": "apexsc:apex",
+    "variableName": "velocity_scaled",
+    "variableFactor": 3.6,
+    "variableOffset": 0.0001,
+    "variableFormat": "%.0f",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFFFFF",
+    "lightsUp": true,
+    "renderPosition": 0
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     9,
+     704
+    ],
+    "scale": 5.2,
+    "fontName": "apexsc:apex",
+    "variableName": "engine_gear_1",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "R",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF5040",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_gear_1",
+     "clampMin": -9,
+     "clampMax": -1
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     9,
+     704
+    ],
+    "scale": 5.2,
+    "fontName": "apexsc:apex",
+    "variableName": "engine_gear_1",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "N",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "78E68C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_gear_1",
+     "clampMin": 0,
+     "clampMax": 0
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     9,
+     704
+    ],
+    "scale": 5.2,
+    "fontName": "apexsc:apex",
+    "variableName": "engine_gear_1",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "%.0f",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFFFFF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_gear_1",
+     "clampMin": 1,
+     "clampMax": 12
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     82.2,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF4030",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.002,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     92.8,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF4030",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.102,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     103.4,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.202,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     114.0,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.302,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     124.6,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.402,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     135.2,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.502,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     145.8,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.602,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     156.4,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.702,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     167.0,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.802,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     177.6,
+     12.465,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FFB03C",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "fuel",
+     "clampMin": 0.902,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     82.2,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 15.21,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     92.8,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 25.71,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     103.4,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 36.21,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     114.0,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 46.71,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     124.6,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 57.21,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     135.2,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 67.71,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     145.8,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 78.21,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     156.4,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EC8FF",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 88.71,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     167.0,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF4030",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 99.21,
+     "clampMax": 9999
+    }
+   ]
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     177.6,
+     -9.535,
+     702
+    ],
+    "scale": 0.99,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u00e6",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "FF4030",
+    "lightsUp": true,
+    "renderPosition": 0
+   },
+   "animations": [
+    {
+     "animationType": "visibility",
+     "variable": "engine_temp_1",
+     "clampMin": 109.71,
+     "clampMax": 9999
+    }
+   ]
+  }
+ ]
+}

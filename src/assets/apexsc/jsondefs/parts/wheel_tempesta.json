@@ -1,0 +1,154 @@
+{
+ "general": {
+  "name": "Tempesta Wheel",
+  "description": "Forged alloy with carbon-ceramic disc and semi-slick tyre.",
+  "materialLists": [
+   [
+    "minecraft:iron_ingot:3",
+    "minecraft:black_wool:2",
+    "minecraft:leather:2"
+   ]
+  ],
+  "health": 100
+ },
+ "generic": {
+  "type": "ground_wheel",
+  "width": 0.32,
+  "height": 0.748,
+  "mass": 22
+ },
+ "ground": {
+  "isWheel": true,
+  "width": 0.32,
+  "height": 0.748,
+  "flatHeight": 0.6,
+  "climbHeight": 1.5,
+  "motiveFriction": 1.0,
+  "lateralFriction": 1.15,
+  "wetFrictionPenalty": -0.1,
+  "frictionModifiers": {
+   "snow": -0.25,
+   "ice": -0.45,
+   "sand": -0.1,
+   "gravel": -0.08
+  }
+ },
+ "definitions": [
+  {
+   "subName": "_black",
+   "name": "Tempesta Wheel - Black",
+   "extraMaterialLists": [
+    [
+     "minecraft:black_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_silver",
+   "name": "Tempesta Wheel - Silver",
+   "extraMaterialLists": [
+    [
+     "minecraft:iron_nugget:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_bronze",
+   "name": "Tempesta Wheel - Bronze",
+   "extraMaterialLists": [
+    [
+     "minecraft:copper_ingot:1"
+    ]
+   ]
+  }
+ ],
+ "rendering": {
+  "modelType": "obj",
+  "particles": [
+   {
+    "type": "smoke",
+    "spawningOrientation": "world",
+    "renderingOrientation": "player",
+    "spawnEveryTick": true,
+    "quantity": 2,
+    "duration": 26,
+    "transparency": 0.4,
+    "toTransparency": 0.0001,
+    "scale": 0.5,
+    "toScale": 2.2,
+    "color": "E6E6E8",
+    "pos": [
+     0,
+     -0.32,
+     0
+    ],
+    "initialVelocity": [
+     0,
+     0.02,
+     0
+    ],
+    "spreadRandomness": [
+     0.05,
+     0.02,
+     0.05
+    ],
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "ground_skidding",
+      "clampMin": 1,
+      "clampMax": 1
+     },
+     {
+      "animationType": "visibility",
+      "variable": "ground_onground",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ]
+   },
+   {
+    "type": "smoke",
+    "spawningOrientation": "world",
+    "renderingOrientation": "player",
+    "spawnEveryTick": true,
+    "quantity": 2,
+    "duration": 26,
+    "transparency": 0.4,
+    "toTransparency": 0.0001,
+    "scale": 0.5,
+    "toScale": 2.2,
+    "color": "E6E6E8",
+    "pos": [
+     0,
+     -0.32,
+     0
+    ],
+    "initialVelocity": [
+     0,
+     0.02,
+     0
+    ],
+    "spreadRandomness": [
+     0.05,
+     0.02,
+     0.05
+    ],
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "ground_slipping",
+      "clampMin": 1,
+      "clampMax": 1
+     },
+     {
+      "animationType": "visibility",
+      "variable": "ground_onground",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ]
+   }
+  ]
+ }
+}

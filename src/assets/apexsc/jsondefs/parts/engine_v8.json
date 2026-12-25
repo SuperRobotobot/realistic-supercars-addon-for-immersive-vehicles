@@ -1,0 +1,331 @@
+{
+ "general": {
+  "name": "3.9L Twin-Turbo V8",
+  "description": "Flat-plane twin-turbo V8. Light, sharp and loud.",
+  "materialLists": [
+   [
+    "minecraft:iron_block:2",
+    "minecraft:copper_ingot:8",
+    "minecraft:redstone:8",
+    "minecraft:piston:4"
+   ]
+  ],
+  "health": 200
+ },
+ "generic": {
+  "type": "engine_car",
+  "width": 0.8,
+  "height": 0.7,
+  "mass": 190,
+  "mustBeRemovedByScrewdriver": false
+ },
+ "engine": {
+  "type": "normal",
+  "fuelType": "gasoline",
+  "isAutomatic": true,
+  "starterPower": 60,
+  "shiftSpeed": 4,
+  "clutchTime": 2,
+  "revResistance": 8,
+  "maxRPM": 8700,
+  "maxSafeRPM": 8000,
+  "idleRPM": 950,
+  "startRPM": 475,
+  "stallRPM": 380,
+  "revlimitRPM": 8150,
+  "revlimitBounce": 6,
+  "engineWearFactor": 0.25,
+  "engineWinddownRate": 12,
+  "fuelConsumption": 0.402,
+  "superchargerFuelConsumption": 0.128,
+  "superchargerEfficiency": 1.0,
+  "gearRatios": [
+   -2.9,
+   0,
+   3.95,
+   3.12,
+   2.44,
+   1.91,
+   1.49,
+   1.16,
+   0.9
+  ],
+  "upShiftRPM": [
+   6880,
+   6880,
+   6880,
+   6880,
+   6880,
+   6880,
+   6880,
+   6880,
+   6880
+  ],
+  "downShiftRPM": [
+   3360,
+   3360,
+   3360,
+   3360,
+   3360,
+   3360,
+   3360,
+   3360,
+   3360
+  ]
+ },
+ "definitions": [
+  {
+   "subName": "",
+   "extraMaterialLists": [
+    []
+   ]
+  }
+ ],
+ "rendering": {
+  "modelType": "obj",
+  "sounds": [
+   {
+    "name": "apexsc:v8_start",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_running",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:v8_stop",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_running",
+      "clampMin": 0,
+      "clampMax": 0
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:crank",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_starter",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "electric_power",
+      "axis": [
+       0.0,
+       0.06,
+       0.0
+      ],
+      "offset": 0.35,
+      "clampMin": 0,
+      "clampMax": 1.1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:v8_backfire",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_backfired",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "forceSound": true,
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:shift",
+    "isInterior": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_clutch_upshift",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:v8_idle",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "#1",
+      "axis": [
+       0.0,
+       0.85,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0,
+      "clampMax": 0
+     },
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       -0.0011,
+       0.0
+      ],
+      "offset": 1.8181818181818181,
+      "clampMin": -1,
+      "clampMax": -0.0001
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0011,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:v8_mid",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0011,
+       0.0
+      ],
+      "offset": -1.8181818181818181,
+      "clampMin": 0.0001,
+      "clampMax": 1
+     },
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       -0.0006,
+       0.0
+      ],
+      "offset": 2.8571428571428563,
+      "clampMin": -1,
+      "clampMax": -0.0001
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0003,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:v8_high",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0006,
+       0.0
+      ],
+      "offset": -2.8571428571428563,
+      "clampMin": 0.0001,
+      "clampMax": 1
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0001,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:blowoff",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_clutch_upshift",
+      "clampMin": 1,
+      "clampMax": 1
+     },
+     {
+      "animationType": "visibility",
+      "variable": "engine_rpm",
+      "clampMin": 3500,
+      "clampMax": 99999
+     }
+    ],
+    "maxDistance": 40
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "general": {
+  "name": "Carbon Bucket Seat",
+  "description": "Carbon shell, leather bolsters, four-point belts.",
+  "materialLists": [
+   [
+    "minecraft:leather:3",
+    "minecraft:iron_ingot:1"
+   ]
+  ],
+  "health": 50
+ },
+ "generic": {
+  "type": "seat",
+  "width": 0.5,
+  "height": 0.5,
+  "mass": 14
+ },
+ "seat": {},
+ "definitions": [
+  {
+   "subName": "_red",
+   "name": "Carbon Bucket Seat - Red",
+   "extraMaterialLists": [
+    [
+     "minecraft:red_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_orange",
+   "name": "Carbon Bucket Seat - Orange",
+   "extraMaterialLists": [
+    [
+     "minecraft:orange_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_blue",
+   "name": "Carbon Bucket Seat - Blue",
+   "extraMaterialLists": [
+    [
+     "minecraft:blue_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_tan",
+   "name": "Carbon Bucket Seat - Tan",
+   "extraMaterialLists": [
+    [
+     "minecraft:brown_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_green",
+   "name": "Carbon Bucket Seat - Green",
+   "extraMaterialLists": [
+    [
+     "minecraft:lime_dye:1"
+    ]
+   ]
+  }
+ ],
+ "rendering": {
+  "modelType": "obj"
+ }
+}

@@ -1,0 +1,331 @@
+{
+ "general": {
+  "name": "8.0L Quad-Turbo W16",
+  "description": "Sixteen cylinders and four turbochargers. Enormous torque.",
+  "materialLists": [
+   [
+    "minecraft:iron_block:5",
+    "minecraft:copper_ingot:8",
+    "minecraft:redstone:8",
+    "minecraft:piston:4"
+   ]
+  ],
+  "health": 200
+ },
+ "generic": {
+  "type": "engine_car",
+  "width": 0.8,
+  "height": 0.7,
+  "mass": 420,
+  "mustBeRemovedByScrewdriver": false
+ },
+ "engine": {
+  "type": "normal",
+  "fuelType": "gasoline",
+  "isAutomatic": true,
+  "starterPower": 60,
+  "shiftSpeed": 4,
+  "clutchTime": 2,
+  "revResistance": 8,
+  "maxRPM": 7400,
+  "maxSafeRPM": 6800,
+  "idleRPM": 800,
+  "startRPM": 400,
+  "stallRPM": 320,
+  "revlimitRPM": 6950,
+  "revlimitBounce": 6,
+  "engineWearFactor": 0.25,
+  "engineWinddownRate": 12,
+  "fuelConsumption": 0.774,
+  "superchargerFuelConsumption": 0.348,
+  "superchargerEfficiency": 1.0,
+  "gearRatios": [
+   -1.6,
+   0,
+   1.83,
+   1.49,
+   1.25,
+   1.06,
+   0.91,
+   0.78,
+   0.67
+  ],
+  "upShiftRPM": [
+   5848,
+   5848,
+   5848,
+   5848,
+   5848,
+   5848,
+   5848,
+   5848,
+   5848
+  ],
+  "downShiftRPM": [
+   2856,
+   2856,
+   2856,
+   2856,
+   2856,
+   2856,
+   2856,
+   2856,
+   2856
+  ]
+ },
+ "definitions": [
+  {
+   "subName": "",
+   "extraMaterialLists": [
+    []
+   ]
+  }
+ ],
+ "rendering": {
+  "modelType": "obj",
+  "sounds": [
+   {
+    "name": "apexsc:w16_start",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_running",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:w16_stop",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_running",
+      "clampMin": 0,
+      "clampMax": 0
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:crank",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_starter",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "electric_power",
+      "axis": [
+       0.0,
+       0.06,
+       0.0
+      ],
+      "offset": 0.35,
+      "clampMin": 0,
+      "clampMax": 1.1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:w16_backfire",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_backfired",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "forceSound": true,
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:shift",
+    "isInterior": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_clutch_upshift",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:w16_idle",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "#1",
+      "axis": [
+       0.0,
+       0.85,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0,
+      "clampMax": 0
+     },
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       -0.0013,
+       0.0
+      ],
+      "offset": 1.8181818181818181,
+      "clampMin": -1,
+      "clampMax": -0.0001
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0013,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:w16_mid",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0013,
+       0.0
+      ],
+      "offset": -1.8181818181818181,
+      "clampMin": 0.0001,
+      "clampMax": 1
+     },
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       -0.0007,
+       0.0
+      ],
+      "offset": 2.857142857142857,
+      "clampMin": -1,
+      "clampMax": -0.0001
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0003,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:w16_high",
+    "looping": true,
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_powered",
+      "clampMin": 1,
+      "clampMax": 1
+     }
+    ],
+    "volumeAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0007,
+       0.0
+      ],
+      "offset": -2.857142857142857,
+      "clampMin": 0.0001,
+      "clampMax": 1
+     }
+    ],
+    "pitchAnimations": [
+     {
+      "animationType": "translation",
+      "variable": "engine_rpm",
+      "axis": [
+       0.0,
+       0.0002,
+       0.0
+      ],
+      "offset": 0,
+      "clampMin": 0.5,
+      "clampMax": 2
+     }
+    ],
+    "maxDistance": 80
+   },
+   {
+    "name": "apexsc:blowoff",
+    "activeAnimations": [
+     {
+      "animationType": "visibility",
+      "variable": "engine_clutch_upshift",
+      "clampMin": 1,
+      "clampMax": 1
+     },
+     {
+      "animationType": "visibility",
+      "variable": "engine_rpm",
+      "clampMin": 3500,
+      "clampMax": 99999
+     }
+    ],
+    "maxDistance": 40
+   }
+  ]
+ }
+}
