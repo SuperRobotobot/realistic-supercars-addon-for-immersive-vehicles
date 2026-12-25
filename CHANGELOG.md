@@ -1,0 +1,29 @@
+# Changelog
+
+## 1.2.0 – Live map
+- The centre screen now shows a live map of the terrain around your car.
+- The map turns as you steer. It has a north marker, your coordinates and your compass direction.
+- Blocks you build or break show up on the map after a few seconds.
+- In the Nether, the screen shows just the compass and coordinates.
+- If the live map ever stops working, for example after a game update, a painted map is shown instead.
+
+## 1.1.0 – Full interiors
+- New cabins for all three cars: door panels, centre console, pedals, floor mats, sun visors, mirror, and quilted seats with belts.
+- Each car has its own style: hexagon quilting and jet-style switches in the Tempesta, a racing cabin with a roll cage in the Strale, and two-tone leather with polished metal in the Corvus.
+- New driver display with live speed, revs, gear, fuel and temperature.
+- New centre screen with live speed, fuel and temperature.
+- Light strips in the dash and doors come on with the lights.
+- Fixed: the panel at the bottom of the screen was empty. It now shows speed, revs, gear, fuel and temperature.
+- Fixed: the steering wheel hid the gauges, and the centre screen faced the wrong way.
+
+## 1.0.2 – Driving fix
+- Fixed: cars had trouble driving up full blocks.
+
+## 1.0.1 – Sound fix
+- Fixed: most car sounds, including the engine, could not be heard.
+
+## 1.0.0 – First version
+- Three supercars for Immersive Vehicles: Tempesta VR-12, Strale GT-8 and Corvus W-16.
+- 6 paint schemes for each car.
+- Wheels (3 finishes), seats (5 colours) and engines that can be swapped between cars.
+- Opening doors, working lights and turn signals, and original engine sounds.
