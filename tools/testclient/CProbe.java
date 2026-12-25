@@ -2,7 +2,7 @@ package p;
 import net.neoforged.fml.common.Mod; import net.neoforged.neoforge.common.NeoForge; import net.neoforged.neoforge.client.event.ClientTickEvent; import net.minecraft.client.Minecraft; import net.minecraft.world.level.*; import net.minecraft.world.level.levelgen.*; import java.nio.file.*; import java.util.*;
 import minecrafttransportsimulator.entities.instances.*; import minecrafttransportsimulator.baseclasses.Point3D; import minecrafttransportsimulator.items.instances.ItemVehicle; import minecrafttransportsimulator.packloading.PackParser; import mcinterface261.*;
 @Mod("cprobe") public class CProbe {
- static Path F=Path.of("cmd.txt"); static int wait=40; static Deque<String> q=new ArrayDeque<>(); static boolean made; static volatile EntityVehicleF_Physics sv; static float ly,lp; static boolean hold;
+ static Path F=Path.of("cmd.txt"); static int wait=40; static Deque<String> q=new ArrayDeque<>(); static boolean made; static volatile EntityVehicleF_Physics sv; static float ly,lp; static boolean hold; static int boomT;
  public CProbe(){ NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,e->{ try{tick();}catch(Throwable t){System.out.println("CP EX "+t);t.printStackTrace(System.out);wait=20;} }); }
  static void log(String s){System.out.println("CP "+s);}
  static EntityVehicleF_Physics cv(){ var w=WrapperWorld.getWrapperFor(Minecraft.getInstance().level); EntityVehicleF_Physics r=null; for(var v:w.getEntitiesOfType(EntityVehicleF_Physics.class)) r=v; return r; }
@@ -41,8 +41,10 @@ import minecrafttransportsimulator.entities.instances.*; import minecrafttranspo
    case "reload": mc.reloadResourcePacks(); wait=100; break;
    case "break": { var f=Class.forName("net.apexsc.NavMap").getDeclaredField("offsets"); f.setAccessible(true); f.set(null,new int[0]); wait=20; break; }
    case "tex": log("tex "+mc.getTextureManager().getTexture(net.minecraft.resources.Identifier.fromNamespaceAndPath("apexsc","textures/fonts/apex/unicode_page_04.png")).getClass().getSimpleName()); break;
+   case "boom": { if(sv!=null&&sv.isValid&&boomT++<400){ q.addFirst("boom "+a[1]); return; } log("boom after "+boomT+" ticks valid "+sv.isValid+" pos "+sv.position+" v "+sv.velocity*72); boomT=0; for(int i=5;i>=0;i--) q.addFirst("shot "+a[1]+i); break; }
+   case "hp": log("hp "+mc.player.getHealth()+" dead "+mc.player.isDeadOrDying()+" screen "+(mc.screen==null?"-":mc.screen.getClass().getSimpleName())); break;
    case "pos": { var v=cv(); log("pos "+v.position+" ang "+v.orientation.angles); break; }
    case "fps": log("fps "+mc.getFps()); break;
-   case "shot": net.minecraft.client.Screenshot.grab(mc.gameDirectory,a[1]+".png",mc.getMainRenderTarget(),1,c->{}); wait=4; break;
+   case "shot": net.minecraft.client.Screenshot.grab(mc.gameDirectory,a[1]+".png",mc.getMainRenderTarget(),1,c->{}); wait=2; break;
    case "quit": mc.stop(); break; }
  } }

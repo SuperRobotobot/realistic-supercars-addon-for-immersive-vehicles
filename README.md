@@ -5,7 +5,7 @@
 ## Install
 Put both files in your `mods` folder:
 1. `Immersive Vehicles-26.1-24.0.0.jar` (from Modrinth or CurseForge)
-2. `ApexSupercars-26.1.2-1.2.0.jar` (delete any older ApexSupercars jar)
+2. `ApexSupercars-26.1.2-1.3.0.jar` (delete any older ApexSupercars jar)
 
 On a server, both files go on the server and on every player's client.
 
@@ -25,6 +25,12 @@ Each car has 6 paint schemes. Wheels (3 finishes), seats (5 colours) and engines
 3. `R` shifts from neutral into drive (then automatic), `F` shifts down / to reverse.
 4. `W` throttle, `S` brake, `A`/`D` steer, `C` horn, `G` lights, `,` and `.` turn signals, `X` changes the view.
 5. `Numpad 0` / `Numpad 1` toggle the left / right door from inside.
+
+## Crashes
+- Hitting a wall at about 80 km/h or more (on the speedometer) blows the car up. Slower hits don't damage it.
+- The blast starts a fire, breaks blocks nearby and destroys the car. Wheels, engine and seats drop as items.
+- For the first 25 seconds after a car is placed or loaded, crashes don't count (an Immersive Vehicles rule).
+- To change this, edit `mtsconfig.json` in the `config` folder: `vehicleBlockBreaking` (fire and broken blocks), `vehicleExplosions` or `vehicleDestruction`.
 
 ## Interior
 - Driver display with live speed, rev counter, gear, fuel and temperature; the centre screen shows live speed, fuel and temperature.

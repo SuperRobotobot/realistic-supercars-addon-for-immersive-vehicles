@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 – Crash explosions
+- Cars now explode when they hit a wall at about 80 km/h or more. The blast starts a fire, breaks nearby blocks, and throws off the wheels and engine.
+- Hits below that speed no longer damage the car.
+- Crashes don't count for the first 25 seconds after a car is placed or loaded. This is an Immersive Vehicles rule.
+
 ## 1.2.0 – Live map
 - The centre screen now shows a live map of the terrain around your car.
 - The map turns as you steer. It has a north marker, your coordinates and your compass direction.

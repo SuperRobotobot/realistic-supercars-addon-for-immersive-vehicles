@@ -39,9 +39,9 @@
   "panelLitTextColor": "FFB060",
   "gearSequenceDuration": 0,
   "climbSpeed": 0.125,
-  "crashSpeedMin": 20,
-  "crashSpeedMax": 130,
-  "crashSpeedDestroyed": 200
+  "crashSpeedMin": 22,
+  "crashSpeedMax": 22.2,
+  "crashSpeedDestroyed": 22.2
  },
  "definitions": [
   {
