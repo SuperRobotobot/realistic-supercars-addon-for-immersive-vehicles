@@ -5,7 +5,7 @@
 ## Install
 Put both files in your `mods` folder:
 1. `Immersive Vehicles-26.1-24.0.0.jar` (from Modrinth or CurseForge)
-2. `ApexSupercars-26.1.2-1.3.2.jar` (delete any older ApexSupercars jar)
+2. `ApexSupercars-26.1.2-1.3.3.jar` (delete any older ApexSupercars jar)
 
 On a server, both files go on the server and on every player's client.
 

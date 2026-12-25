@@ -1683,7 +1683,7 @@
    {
     "pos": [
      0.0,
-     0.71,
+     0.697,
      -2.4051
     ],
     "rot": [
@@ -1691,7 +1691,9 @@
      180,
      0
     ],
-    "scale": 0.2,
+    "scale": 0.145,
+    "wrapWidth": 6,
+    "autoScale": true,
     "fieldName": "License Plate",
     "defaultText": "APEX 001",
     "maxLength": 8,

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 – Number plate fix
+- The text on the number plate now fits on the plate. Before, the first and last letters hung in the air next to it.
+- Long plate texts shrink to fit.
+
 ## 1.3.2 – Smooth headlights
 - The headlight beam now glides along with the car instead of jumping from block to block.
 - It has soft edges, and it lights up animals, plants and other cars too.

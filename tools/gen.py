@@ -105,7 +105,7 @@ def vehicle(n, C):
      parts=parts, collisionGroups=groups, instruments=ins,
      customKeybinds=[dict(name='Left Door', keyIndex=1, action=dict(action='toggle', variable='door_left')), dict(name='Right Door', keyIndex=2, action=dict(action='toggle', variable='door_right'))],
      rendering=dict(modelType='obj', customVariables=['door_left','door_right'], animatedObjects=anim, lightObjects=lights,
-      textObjects=[dict(pos=r4((0, py*SC+.050, pz*SC-.006)), rot=[0,180,0], scale=.20, fieldName='License Plate', defaultText='APEX 001', maxLength=8, color='15181C', lightsUp=True)],
+      textObjects=[dict(pos=r4((0, py*SC+.037, pz*SC-.006)), rot=[0,180,0], scale=.145, wrapWidth=6, autoScale=True, fieldName='License Plate', defaultText='APEX 001', maxLength=8, color='15181C', lightsUp=True)],
       sounds=[dict(name=f'{ID}:horn_{n}', looping=True, activeAnimations=[vis('horn')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('left_turn_signal'), vis('0_9_9_cycle')]), dict(name=f'{ID}:blinker', isInterior=True, activeAnimations=[vis('right_turn_signal'), vis('0_9_9_cycle')])], particles=parts_))
     dump(f'{A}/jsondefs/vehicles/{n}.json', d); return d
 

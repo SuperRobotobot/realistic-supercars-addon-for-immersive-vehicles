@@ -4,7 +4,7 @@ license = "CC BY-NC 4.0"
 
 [[mods]]
 modId = "apexsc"
-version = "1.3.2"
+version = "1.3.3"
 displayName = "Apex Supercars"
 description = '''Three detailed supercars for Immersive Vehicles: a V12 wedge, a twin-turbo V8 berlinetta and a W16 hypercar.'''
 
