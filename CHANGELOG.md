@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 – Smooth headlights
+- The headlight beam now glides along with the car instead of jumping from block to block.
+- It has soft edges, and it lights up animals, plants and other cars too.
+
 ## 1.3.1 – Better headlights and horns
 - Headlights now light up the ground, hills and walls ahead of the car. The see-through triangles are gone.
 - New horn sounds, different for each car.

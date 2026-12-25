@@ -13,7 +13,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -102,7 +101,7 @@ public class NavMap {
         LevelChunk c = chunk(x, z);
         if (c == null) return false;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        int y = top(c, x, z), min = level.getMinY();
+        int y = c.getHeight(Heightmap.Types.WORLD_SURFACE, x&15, z&15), min = level.getMinY();
         BlockState s;
         MapColor m;
         do { s = c.getBlockState(p.set(x, y, z)); m = s.getMapColor(level, p); } while (m == MapColor.NONE && --y >= min);
@@ -114,17 +113,10 @@ public class NavMap {
             f = .95F-d*.035F;
         } else {                                        // light from the north, as on a paper map
             LevelChunk n = (z&15) == 0 ? chunk(x, z-1) : c;
-            if (n != null) f = Math.clamp(.86F+.07F*(y-top(n, x, z-1)), .62F, 1.1F);
+            if (n != null) f = Math.clamp(.86F+.07F*(y-n.getHeight(Heightmap.Types.WORLD_SURFACE, x&15, (z-1)&15)), .62F, 1.1F);
         }
         color[i] = mul(argb, f*.92F); keyX[i] = x; keyZ[i] = z;
         return true;
-    }
-    /** Highest block, not counting the invisible light blocks of {@link HeadLamps}. */
-    private static int top(LevelChunk c, int x, int z) {
-        int y = c.getHeight(Heightmap.Types.WORLD_SURFACE, x&15, z&15), min = level.getMinY();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        while (y > min && (c.getBlockState(p.set(x, y, z)).is(Blocks.LIGHT) || c.getBlockState(p).isAir())) y--;
-        return y;
     }
     private static LevelChunk chunk(int x, int z) {
         return level.getChunkSource().getChunk(x>>4, z>>4, ChunkStatus.FULL, false);
