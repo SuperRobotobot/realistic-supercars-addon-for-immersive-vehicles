@@ -3,7 +3,7 @@ import net.neoforged.fml.common.Mod; import net.neoforged.neoforge.common.NeoFor
 import minecrafttransportsimulator.entities.instances.*; import minecrafttransportsimulator.baseclasses.Point3D; import minecrafttransportsimulator.items.instances.ItemVehicle; import minecrafttransportsimulator.packloading.PackParser; import mcinterface261.*;
 @Mod("cprobe") public class CProbe {
  static Path F=Path.of("cmd.txt"); static int wait=40; static Deque<String> q=new ArrayDeque<>(); static boolean made; static volatile EntityVehicleF_Physics sv; static float ly,lp; static boolean hold; static int boomT;
- public CProbe(){ NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,e->{ try{tick();}catch(Throwable t){System.out.println("CP EX "+t);t.printStackTrace(System.out);wait=20;} }); }
+ public CProbe(){ NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class,e->server()); NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,e->client()); NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class,e->{ try{tick();}catch(Throwable t){System.out.println("CP EX "+t);t.printStackTrace(System.out);wait=20;} }); }
  static void log(String s){System.out.println("CP "+s);}
  static EntityVehicleF_Physics cv(){ var w=WrapperWorld.getWrapperFor(Minecraft.getInstance().level); EntityVehicleF_Physics r=null; for(var v:w.getEntitiesOfType(EntityVehicleF_Physics.class)) r=v; return r; }
  static void tick() throws Exception { var mc=Minecraft.getInstance();
@@ -50,5 +50,21 @@ import minecrafttransportsimulator.entities.instances.*; import minecrafttranspo
    case "pos": { var v=cv(); log("pos "+v.position+" ang "+v.orientation.angles); break; }
    case "fps": log("fps "+mc.getFps()); break;
    case "shot": net.minecraft.client.Screenshot.grab(mc.gameDirectory,a[1]+".png",mc.getMainRenderTarget(),1,c->{}); wait=2; break;
+   case "lane": { double x=Double.parseDouble(a[2]),z=Double.parseDouble(a[3]); double[][] pl=Arrays.stream(a[4].split(";")).map(k->Arrays.stream(k.split(",")).mapToDouble(Double::parseDouble).toArray()).toArray(double[][]::new); String nm=a[5];
+      srv.execute(()->{ try{ var p=srv.getPlayerList().getPlayers().get(0); var W=WrapperWorld.getWrapperFor(p.level()); var w=WrapperPlayer.getWrapperFor(p); var old=new HashSet<Object>(W.getEntitiesOfType(EntityVehicleF_Physics.class)); ItemVehicle it=null; for(var i:PackParser.getAllItemsForPack("apexsc",true)) if(i.getRegistrationName().contains(a[1])) it=(ItemVehicle)i;
+      float oy=p.getYRot(); p.setYRot(0); it.onBlockClicked(W,w,new Point3D(x,a.length>6?Integer.parseInt(a[6]):-61,z),null); p.setYRot(oy); for(var v:W.getEntitiesOfType(EntityVehicleF_Physics.class)) if(!old.contains(v)){ var l=new Lane(); l.v=v; l.plan=pl; l.n=nm; lanes.add(l); log("lane "+nm+" "+v.position+" "+v.orientation.angles);} }catch(Throwable t){t.printStackTrace(System.out);} }); wait=3; break; }
+   case "lengines": for(var c:WrapperWorld.getWrapperFor(mc.level).getEntitiesOfType(EntityVehicleF_Physics.class)) for(var x:c.allParts) if(x instanceof PartEngine e) e.autoStartEngine(); srv.execute(()->{ for(var l:lanes) for(var x:l.v.allParts) if(x instanceof PartEngine e) e.autoStartEngine(); }); wait=60; break;
+   case "lgo": out=new java.io.PrintWriter(a[1]); go=true; srv.execute(()->{ for(var l:lanes) l.t=0; }); break;
+   case "lstop": go=false; wait=3; var o=out; out=null; o.close(); break;
+   case "lclear": srv.execute(()->{ for(var l:lanes) l.v.remove(); lanes.clear(); }); wait=10; break;
    case "quit": mc.stop(); break; }
- } }
+ }
+ static class Lane { EntityVehicleF_Physics v; double[][] plan; String n; int t; }
+ static final List<Lane> lanes=new java.util.concurrent.CopyOnWriteArrayList<>(); static volatile boolean go; static volatile java.io.PrintWriter out;
+ // plan rows: untilTick, target km/h (999 = full throttle, -1 = full brake, -2 = coast, -3 = reverse), steering -45..45
+ static void server(){ if(!go) return; for(var l:lanes){ var v=l.v; double[] r=l.plan[l.plan.length-1]; for(var q:l.plan) if(l.t<q[0]){ r=q; break; } double k=v.velocity*72,th=0,br=0;
+   if(r[1]==999) th=1; else if(r[1]==-1) br=1; else if(r[1]==-3){ boolean rv=v.goingInReverse; int g=9; for(var x:v.allParts) if(x instanceof PartEngine e){ g=(int)e.currentGearVar.currentValue; if(g>=0){ br=1; if(v.velocity<.02&&l.t%5==0) e.shiftDownVar.setTo(1,true);} } if(g<0) th=k<25?.5:0; } else if(r[1]>=0){ th=Math.max(0,Math.min(1,(r[1]-k)/10+.12)); if(k>r[1]+8) br=.3; }
+   for(var x:v.allParts) if(x instanceof PartEngine e&&e.currentGearVar.currentValue<=0&&r[1]!=-3&&l.t%5==0) e.shiftUpVar.setTo(1,true); v.throttleVar.setTo(th,true); v.brakeVar.setTo(br,true); v.parkingBrakeVar.setTo(0,true); v.rudderInputVar.setTo(r[2],true); v.rudderAngleVar.setTo(r[2],true); row("S",l,v); l.t++; } }
+ static void row(String side,Lane l,EntityVehicleF_Physics v){ var o=out; if(o==null) return; int g=0; for(var x:v.allParts) if(x instanceof PartEngine e) g=(int)e.currentGearVar.currentValue; synchronized(o){ o.printf(Locale.ROOT,"%s,%s,%d,%.4f,%.4f,%.4f,%.3f,%.3f,%.3f,%.3f,%.4f,%d,%d,%b%n",side,l.n,l.t,v.position.x,v.position.y,v.position.z,v.velocity*72,v.orientation.angles.x,v.orientation.angles.y,v.orientation.angles.z,v.motion.y,v.groundDeviceCollective.groundedGroundDevices.size(),g,v.slipping); } }
+ static void client(){ if(!go||Minecraft.getInstance().level==null) return; for(var c:WrapperWorld.getWrapperFor(Minecraft.getInstance().level).getEntitiesOfType(EntityVehicleF_Physics.class)) for(var l:lanes) if(l.v.uniqueUUID.equals(c.uniqueUUID)) row("C",l,c); }
+}

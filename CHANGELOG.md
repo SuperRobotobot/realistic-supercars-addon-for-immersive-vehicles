@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0 – Smooth driving and matching lights
+**Driving**
+- Cars drive over one-block steps, stairs and hills as if they were ramps, instead of jumping up and down.
+- Hitting the corner or edge of a one-block step no longer makes the car explode. Fast head-on crashes into walls two or more blocks high still do.
+- Brushing along a wall scrapes and slides instead of stopping the car dead.
+- Small gaps and ditches no longer swallow the front wheels.
+- Steering is calmer at high speed.
+- Fixed a bug in Immersive Vehicles that could freeze the game when a car heading exactly north started to steer.
+
+**Lights**
+- The cabin lights and the driver display now match the colour of the car.
+- The tail lights now glow when the lights are on, and get brighter when you brake. Before, they only lit up while braking.
+- The cabin lights now also work with only the headlights or only the running lights on.
+
 ## 1.3.4 – See-through plates and panels fixed
 - You can no longer see the ground through the number plate when the lights are on.
 - The same bug is fixed on the dash screens, around the numbers.

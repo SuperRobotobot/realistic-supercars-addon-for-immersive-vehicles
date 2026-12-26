@@ -140,6 +140,126 @@
    "textFactor": 1,
    "textObject": {
     "pos": [
+     0,
+     72.656,
+     0.75
+    ],
+    "scale": 4.6875,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u0720\u0721\u0722\u0723\u0724\u0725\u0726\u0727\u0728\u0729\u072a\u072b\u072c\u072d",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EBEFF",
+    "lightsUp": true,
+    "renderPosition": 0,
+    "inheritedColorIndex": 1
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     35.156,
+     0.75
+    ],
+    "scale": 4.6875,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u072e\u072f\u0730\u0731\u0732\u0733\u0734\u0735\u0736\u0737\u0738\u0739\u073a\u073b",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EBEFF",
+    "lightsUp": true,
+    "renderPosition": 0,
+    "inheritedColorIndex": 1
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     -2.344,
+     0.75
+    ],
+    "scale": 4.6875,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u073c\u073d\u073e\u073f\u0740\u0741\u0742\u0743\u0744\u0745\u0746\u0747\u0748\u0749",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EBEFF",
+    "lightsUp": true,
+    "renderPosition": 0,
+    "inheritedColorIndex": 1
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
+     0,
+     -39.844,
+     0.75
+    ],
+    "scale": 4.6875,
+    "fontName": "apexsc:apex",
+    "variableName": "fuel",
+    "variableFactor": 1,
+    "variableOffset": 0.0001,
+    "variableFormat": "\u074a\u074b\u074c\u074d\u074e\u074f\u0750\u0751\u0752\u0753\u0754\u0755\u0756\u0757",
+    "defaultText": "0",
+    "maxLength": 64,
+    "color": "6EBEFF",
+    "lightsUp": true,
+    "renderPosition": 0,
+    "inheritedColorIndex": 1
+   }
+  },
+  {
+   "xCenter": 0,
+   "yCenter": 0,
+   "scale": 1,
+   "textureXCenter": 1000,
+   "textureYCenter": 1000,
+   "textureWidth": 1,
+   "textureHeight": 1,
+   "alwaysLit": true,
+   "textFactor": 1,
+   "textObject": {
+    "pos": [
      113.5,
      16.62,
      1.5

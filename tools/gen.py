@@ -24,13 +24,22 @@ def objs(kind, n):
 CARS = dict(
  tempesta=dict(glow='FF7A24', name='Tempesta VR-12', desc='Naturally aspirated V12 wedge with scissor doors and all-wheel drive.', eng='v12', ey=.47, ez=-1.10, wells=(1.30,-1.40), ay=.34, dx=.34, dash=(.62,.735),
   hinge=(.93,.62,.84), door=(74,-5,-4), plate=(.655,-2.341), ex=[(.075,.525,-2.42)], seat='_orange', rim='_black', cube='minecraft:gold_ingot:4', drive=[2,3,4,5], wing=(.075,9), wh=1.06,
-  subs=dict(_orange=('Arancio','orange_dye'),_verde=('Verde','lime_dye'),_yellow=('Giallo','yellow_dye'),_white=('Bianco','white_dye'),_black=('Nero','black_dye'),_purple=('Viola','purple_dye')), steer=.30),
+  subs=dict(_orange=('Arancio','orange_dye'),_verde=('Verde','lime_dye'),_yellow=('Giallo','yellow_dye'),_white=('Bianco','white_dye'),_black=('Nero','black_dye'),_purple=('Viola','purple_dye')), steer=-.10),
  strale=dict(glow='FF3A24', name='Strale GT-8', desc='Lightweight twin-turbo V8 berlinetta. Rear-wheel drive, butterfly doors.', eng='v8', ey=.47, ez=-1.06, wells=(1.28,-1.32), ay=.335, dx=.335, dash=(.62,.745),
   hinge=(.88,.62,.80), door=(58,-30,-16), plate=(.60,-2.181), ex=[(.36,.45,-2.18),(.47,.45,-2.18)], seat='_red', rim='_silver', cube='minecraft:iron_ingot:8', drive=[4,5], wing=(.055,7), wh=1.09,
-  subs=dict(_red=('Rosso','red_dye'),_yellow=('Giallo','yellow_dye'),_blue=('Blu Racing','blue_dye'),_silver=('Argento','light_gray_dye'),_white=('Bianco','white_dye'),_racing=('British Racing Green','green_dye')), steer=.32),
+  subs=dict(_red=('Rosso','red_dye'),_yellow=('Giallo','yellow_dye'),_blue=('Blu Racing','blue_dye'),_silver=('Argento','light_gray_dye'),_white=('Bianco','white_dye'),_racing=('British Racing Green','green_dye')), steer=-.06),
  corvus=dict(glow='6EC4FF', name='Corvus W-16', desc='Quad-turbo W16 grand-touring hypercar. Built to pass 400 km/h.', eng='w16', ey=.50, ez=-1.10, wells=(1.36,-1.35), ay=.355, dx=.34, dash=(.62,.785),
   hinge=(.93,.62,.84), door=(4,-62,0), plate=(.655,-2.241), ex=[(.085,.385,-2.25),(.235,.385,-2.23)], seat='_blue', rim='_silver', cube='minecraft:diamond:4', drive=[2,3,4,5], wing=(.085,10), wh=1.14,
-  subs=dict(_blue=('Azure / Midnight','blue_dye'),_carbon=('Silver / Carbon','light_gray_dye'),_red=('Red / Carbon','red_dye'),_pearl=('Pearl / Royal Blue','white_dye'),_gold=('Gold / Carbon','yellow_dye'),_black=('Nocturne','black_dye')), steer=.26))
+  subs=dict(_blue=('Azure / Midnight','blue_dye'),_carbon=('Silver / Carbon','light_gray_dye'),_red=('Red / Carbon','red_dye'),_pearl=('Pearl / Royal Blue','white_dye'),_gold=('Gold / Carbon','yellow_dye'),_black=('Nocturne','black_dye')), steer=-.12))
+# cabin lights and driver display follow the paint
+GLOW = dict(tempesta=dict(_orange='FF7A24',_verde='6CFF2E',_yellow='FFD21F',_white='F2F6FF',_black='FF7A24',_purple='A64DFF'),
+ strale=dict(_red='FF3A24',_yellow='FFD21F',_blue='3F8CFF',_silver='DCE8F6',_white='F2F6FF',_racing='2FD673'),
+ corvus=dict(_blue='4FA8FF',_carbon='DCE8F6',_red='FF3A24',_pearl='5C8CFF',_gold='FFB52E',_black='FF3A24'))
+tint = lambda v, c: dict(animationType='rotation', variable=v, centerPoint=[0,0,0], axis=list(c))              # on a light: adds this colour
+def ambient(n):
+    """One switch per paint: every paint sets its own constant, which adds its colour to the light."""
+    on = [tr('running_light',(0,1,0)), tr('headlight',(0,1,0),hi=1)]                  # below full brightness the strip isn't drawn
+    return on+[tint(f'apexsc_paint{k}', [round(int(h[i:i+2],16)/255,4) for i in (0,2,4)]) for k, h in GLOW[n].items()]
 def doors(C, s):
     a = np.array(C['door'], float)*[1, s, s]; h = np.array(C['hinge'])*[s, 1, 1]*SC; side = 'left' if s > 0 else 'right'
     return [rot('door_'+side, h, a, duration=22, forwardsEasing='easeoutquad', reverseEasing='easeinquad', forwardsStartSound=f'{ID}:door_open', reverseEndSound=f'{ID}:door_close')]
@@ -53,7 +62,7 @@ def vehicle(n, C):
             anim.append(dict(objectName=o, animations=blink)); lights.append(light(o, 'FF8A00', blink, [flare(f(o), [0,0,1 if 'nf' in o else -1], .45)]))
         o = 'light_drl_'+side; lights.append(light(o, 'F2F7FF', [tr('running_light',(0,1,0)), tr('headlight',(0,1,0),hi=1)], [flare(front(o), [0,0,1], .35)]))
         o = 'light_head_'+side; lights.append(light(o, 'F4F8FF', [vis('headlight')], [flare(front(o), [0,0,1], .9)]))
-        o = 'light_tail_'+side; lights.append(light(o, 'FF1408', [tr('running_light',(0,.45,0)), tr('headlight',(0,.0001,0)), tr('brake',(0,1,0),hi=1)], [flare(back(o), [0,0,-1], .5)]))
+        o = 'light_tail_'+side; lights.append(light(o, 'FF1408', [tr('running_light',(0,1,0)), tr('headlight',(0,1,0)), tr('brake',(0,1,0),hi=1), tint('running_light',(.34,.02,.01)), tint('headlight',(.16,.01,.005)), tint('brake',(1,.08,.03))], [flare(back(o), [0,0,-1], .5)]))
         o = 'light_brake_core_'+side
         if o in O: lights.append(light(o, 'FF1408', [tr('brake',(0,1,0),hi=1)], [flare(back(o), [0,0,-1], .55)]))
     for o in O:
@@ -65,7 +74,7 @@ def vehicle(n, C):
                                                  rot('velocity_scaled', O['wing'].mean(0), (-C['wing'][1]/28,0,0), off=C['wing'][1]*.55, lo=-C['wing'][1], hi=-.0001),
                                                  rot('brake', O['wing'].mean(0), (-16,0,0), duration=5)]),                                             # air brake
              dict(objectName='wiper', animations=[vis('rain_strength',0,0)] if False else [])]
-    amb = [tr('running_light',(0,.8,0)), tr('headlight',(0,.8,0),hi=.8)]; lights.append(light('light_amb', C['glow'], amb))      # cabin lighting comes on with the lamps
+    amb = ambient(n); lights.append(light('light_amb', C['glow'], amb))      # cabin lighting comes on with the lamps
     for side in ('left','right'): anim.append(dict(objectName='light_ambd_'+side, applyAfter='door_'+side, animations=[])); lights.append(light('light_ambd_'+side, C['glow'], amb))
     for o in O:                                                    # translucent pieces need no animation; listed implicitly
         pass
@@ -101,7 +110,7 @@ def vehicle(n, C):
     d = dict(general=dict(name=C['name'], description=C['desc'], health=400, materialLists=[['minecraft:iron_block:6','minecraft:glass_pane:6','minecraft:leather:6','minecraft:redstone:12',C['cube']]], repairMaterialLists=[['minecraft:iron_ingot:6']]),
      motorized=dict(emptyMass=s['mass'], fuelCapacity=9000, defaultFuelQty=4500, axleRatio=s['axle'], dragCoefficient=s['cd'], brakingFactor=1.35, steeringForceFactor=C['steer'], overSteer=.35 if n == 'strale' else .12, underSteer=.05 if n == 'strale' else .15,
       hasRunningLights=True, hasHeadlights=True, hasTurnSignals=True, halfHUDOnly=True, litVariable='running_light', panel='mts:default_car', hudTexture=f'{ID}:textures/hud.png', panelTextColor='E8ECF2', panelLitTextColor='FFB060', gearSequenceDuration=0, climbSpeed=.125, crashSpeedMin=22, crashSpeedMax=22.2, crashSpeedDestroyed=22.2),
-     definitions=[dict(subName=k, name=f'{C["name"]} - {t}', extraMaterialLists=[[f'minecraft:{dye}:2']]) for k, (t, dye) in C['subs'].items()],
+     definitions=[dict(subName=k, name=f'{C["name"]} - {t}', extraMaterialLists=[[f'minecraft:{dye}:2']], constants=[f'apexsc_paint{k}'], secondaryTextColors=[GLOW[n][k]]) for k, (t, dye) in C['subs'].items()],
      parts=parts, collisionGroups=groups, instruments=ins,
      customKeybinds=[dict(name='Left Door', keyIndex=1, action=dict(action='toggle', variable='door_left')), dict(name='Right Door', keyIndex=2, action=dict(action='toggle', variable='door_right'))],
      rendering=dict(modelType='obj', customVariables=['door_left','door_right'], animatedObjects=anim, lightObjects=lights,

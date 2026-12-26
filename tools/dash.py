@@ -9,24 +9,25 @@ F = '/usr/share/fonts/opentype/inter/InterDisplay-%s.otf'; Q = 2                
 fnt = lambda px, w='Bold': ImageFont.truetype(F % w, float(px))
 THEME = dict(v12=dict(acc=(255,112,20), hot=(255,40,24), name='TEMPESTA', sub='VR-12', max=10, safe=8.7), v8=dict(acc=(255,48,36), hot=(255,200,40), name='STRALE', sub='GT-8', max=9, safe=8), w16=dict(acc=(110,190,255), hot=(255,60,44), name='CORVUS', sub='W-16', max=8, safe=6.8))
 CW, CH = 525, 150; SW, SH = 342, 190;        # multiples of the tile size
-PX = 48; CT, ST = 37.5, 38; PAGE = dict(v12=1, v8=2, w16=3, nav=4); BAR = 118; HUDZ = 700                       # HUDZ lifts the panel into the visible range
+PX = 48; CT, ST = 37.5, 38; PAGE = dict(v12=1, v8=2, w16=3, nav=4, v12_a=5, v8_a=6, w16_a=7); BAR = 118; HUDZ = 700                       # HUDZ lifts the panel into the visible range
 def pol(cx, cy, r, a): a = math.radians(a-90); return cx+r*math.cos(a), cy+r*math.sin(a)
 A0, A1 = -130, 130
-def cluster(t):
-    s = 4; I = Image.new('RGBA', (CW*s,CH*s), (5,6,9,255)); d = ImageDraw.Draw(I); acc, hot = t['acc'], t['hot']; dim = tuple(int(c*.34) for c in acc); T = lambda x, y, q, px, col=(226,232,240), w='Bold', a='mm': d.text((x*s,y*s), q, font=fnt(px*s,w), fill=col+(255,), anchor=a)
-    yy, xx = np.mgrid[0:CH*s,0:CW*s]; g = np.exp(-(((xx/s-CW/2)/150)**2+((yy/s-CH*.5)/95)**2)); a = np.array(I).astype('f'); a[...,:3] += g[...,None]*np.array(acc)*.15; I = Image.fromarray(a.clip(0,255).astype('u1'),'RGBA'); d = ImageDraw.Draw(I)
+def cluster(t, accent=False):
+    """The neutral artwork, or (accent) the white parts that the game tints in the car's colour."""
+    s = 4; I = Image.new('RGBA', (CW*s,CH*s), (5,6,9,255)); d = ImageDraw.Draw(I); hot = t['hot']; J = Image.new('RGBA', I.size, (255,255,255,0)); e = ImageDraw.Draw(J); T = lambda x, y, q, px, col=(226,232,240), w='Bold', a='mm': d.text((x*s,y*s), q, font=fnt(px*s,w), fill=col+(255,), anchor=a)
+    yy, xx = np.mgrid[0:CH*s,0:CW*s]; g = np.exp(-(((xx/s-CW/2)/150)**2+((yy/s-CH*.5)/95)**2)); a = np.array(I).astype('f'); a[...,:3] += g[...,None]*np.array((150,165,185))*.13; I = Image.fromarray(a.clip(0,255).astype('u1'),'RGBA'); d = ImageDraw.Draw(I)
     cx, cy, R = CW/2, CH/2+3, 70
     for sg in (1,-1):                                   # frame lines running out of the dial
-        d.line([((cx+sg*64)*s,12*s),((cx+sg*96)*s,12*s),((cx+sg*108)*s,24*s),((cx+sg*250)*s,24*s)], fill=dim+(255,), width=int(1.6*s)); d.line([((cx+sg*64)*s,140*s),((cx+sg*96)*s,140*s),((cx+sg*108)*s,128*s),((cx+sg*250)*s,128*s)], fill=dim+(255,), width=int(1.6*s))
+        e.line([((cx+sg*64)*s,12*s),((cx+sg*96)*s,12*s),((cx+sg*108)*s,24*s),((cx+sg*250)*s,24*s)], fill=(96,96,96,255), width=int(1.6*s)); e.line([((cx+sg*64)*s,140*s),((cx+sg*96)*s,140*s),((cx+sg*108)*s,128*s),((cx+sg*250)*s,128*s)], fill=(96,96,96,255), width=int(1.6*s))
     bb = lambda r: [(cx-r)*s,(cy-r)*s,(cx+r)*s,(cy+r)*s]; an = lambda v: A0+(A1-A0)*v/t['max']
-    d.ellipse(bb(R+2), fill=(9,10,14,255), outline=(70,74,84,255), width=int(1.5*s)); d.arc(bb(R-2), A0-90, A1-90, fill=(48,52,60,255), width=5*s); d.arc(bb(R-2), an(t['safe'])-90, A1-90, fill=hot+(255,), width=5*s); d.ellipse(bb(33), fill=(13,15,20,255), outline=acc+(255,), width=int(1.8*s))
+    d.ellipse(bb(R+2), fill=(9,10,14,255), outline=(70,74,84,255), width=int(1.5*s)); d.arc(bb(R-2), A0-90, A1-90, fill=(48,52,60,255), width=5*s); d.arc(bb(R-2), an(t['safe'])-90, A1-90, fill=hot+(255,), width=5*s); d.ellipse(bb(33), fill=(13,15,20,255)); e.ellipse(bb(33), outline=(255,)*4, width=int(1.8*s))
     for i in range(t['max']*5+1):
         v = i/5; M = i%5 == 0; col = hot if v >= t['safe'] else (232,238,246); d.line([tuple(q*s for q in pol(cx,cy,R-4,an(v))), tuple(q*s for q in pol(cx,cy,R-(14 if M else 9),an(v)))], fill=col+(255,), width=int((2.2 if M else 1.0)*s))
         if M: x, y = pol(cx,cy,R-22,an(v)); T(x, y, str(int(v)), 12.5, col)
     T(cx, cy+50, 'x1000', 6.5, (150,158,170), 'Medium')
-    T(92, 104, 'km/h', 15, (150,158,170), 'SemiBold'); T(92, 14, t['name'], 11, acc, 'Black'); T(428, 14, t['sub'], 11, acc, 'Black')
+    T(92, 104, 'km/h', 15, (150,158,170), 'SemiBold'); [e.text((x*s,14*s), q, font=fnt(11*s,'Black'), fill=(255,)*4, anchor='mm') for x, q in ((92,t['name']),(428,t['sub']))]
     for y, q in ((46,'FUEL'),(88,'TEMP')): T(370, y, q, 11, (200,206,216), 'SemiBold', 'lm'); d.rounded_rectangle([367*s,(y+9)*s,(367+BAR+6)*s,(y+25)*s], 4*s, outline=(80,86,98,255), width=int(1.2*s))
-    return I
+    return J if accent else I
 def screen():
     s = 4; I = Image.new('RGBA', (SW*s,SH*s), (7,10,15,255)); d = ImageDraw.Draw(I); T = lambda x, y, q, px, col=(226,232,240), w='SemiBold', a='mm': d.text((x*s,y*s), q, font=fnt(px*s,w), fill=col+(255,), anchor=a); rng = np.random.default_rng(4)
     m = Image.new('RGBA', (208*s,146*s), (13,20,29,255)); e = ImageDraw.Draw(m); L = lambda P, w, c: e.line([(x*s,y*s) for x, y in P], fill=c+(255,), width=int(w*s), joint='curve')
@@ -45,10 +46,10 @@ def tiles(img, cols, rows, path, first=0):
 FIRST = 0x20                                            # start of the tiles on their page (keeps clear of code 274, which the mod treats specially)
 def tile_rows(page, cols, rows): return [''.join(chr(page*256+FIRST+r*cols+c) for c in range(cols)) for r in range(rows)]
 def pages(folder):
-    """Font pages 1-4 hold the screens; the rest are blank so the mod does not load its whole default font a second time."""
-    for e in ('v12','v8','w16'): tiles(cluster(THEME[e]), 14, 4, f'{folder}/unicode_page_{PAGE[e]:02x}.png', FIRST)
+    """Font pages 1-7 hold the screens; the rest are blank so the mod does not load its whole default font a second time."""
+    for e in ('v12','v8','w16'): tiles(cluster(THEME[e]), 14, 4, f'{folder}/unicode_page_{PAGE[e]:02x}.png', FIRST); tiles(cluster(THEME[e], True), 14, 4, f'{folder}/unicode_page_{PAGE[e+"_a"]:02x}.png', FIRST)
     tiles(screen(), 9, 5, f'{folder}/unicode_page_{PAGE["nav"]:02x}.png', FIRST)
-    for i in range(5, 255): Image.new('LA', (16,16), (0,0)).save(f'{folder}/unicode_page_{i:02x}.png')
+    for i in range(8, 255): Image.new('LA', (16,16), (0,0)).save(f'{folder}/unicode_page_{i:02x}.png')
 
 def nav_glyphs(path):
     """Letters for the live map (java/net/apexsc/NavMap.java), one 13x20 cell each."""
@@ -101,8 +102,8 @@ def text(x, y, scale, var, factor=1, fmt='%.0f', color='FFFFFF', z=.5, align=0, 
     return d
 def gear(x, y, s, z=.5):
     v = 'engine_gear_1'; return [text(x,y,s,v,1,'R','FF5040',z,anims=[vis(v,-9,-1)]), text(x,y,s,v,1,'N','78E68C',z,anims=[vis(v,0,0)]), text(x,y,s,v,1,'%.0f','FFFFFF',z,anims=[vis(v,1,12)])]
-def art(page, cols, rows, t):
-    return [text(0, rows*t/2-r*t-.5*t/8, t/8, 'fuel', 1, q, z=0) for r, q in enumerate(tile_rows(page, cols, rows))]
+def art(page, cols, rows, t, z=0, color='FFFFFF'):
+    return [text(0, rows*t/2-r*t-.5*t/8, t/8, 'fuel', 1, q, color, z) for r, q in enumerate(tile_rows(page, cols, rows))]
 def bar(x, y, pitch, sc, z, cols):
     """Ten live segments; cols(i) gives the colour, x/y the centre of the first one."""
     for (var, k, o), yy in zip((('fuel',1,0),('engine_temp_1',1/105,15)), y):
@@ -110,7 +111,9 @@ def bar(x, y, pitch, sc, z, cols):
 def seg_col(var, i): return ('FF4030' if i < 2 else 'FFB03C') if var == 'fuel' else ('FF4030' if i >= 8 else '6EC8FF')
 def cluster_def(i, e):
     t = THEME[e]; cy = 3; H = '%02X%02X%02X' % t['acc']; N = text(0, -cy+68-2, 4, 'fuel', 1, chr(0xE7+i), z=2.5, anims=[dict(animationType='rotation', variable='engine_rpm_1', centerPoint=[0,0,0], axis=[0,0,round((A1-A0)/(t['max']*1000),6)], offset=A0, clampMin=A0, clampMax=A1+6)]); N['yCenter'] = cy
-    return art(PAGE[e], 14, 4, CT)+list(bar(376-CW/2, (CH/2-63,CH/2-105), 11.7, 1.32, 1.5, seg_col))+[N, text(92-CW/2, CH/2-38, 6.6, 'velocity_scaled', 3.6, z=2)]+gear(0, -cy+17.5, 5.0, 3)
+    A = art(PAGE[e+'_a'], 14, 4, CT, .75, H)
+    for q in A: q['textObject']['inheritedColorIndex'] = 1           # tinted by the paint (secondaryTextColors)
+    return art(PAGE[e], 14, 4, CT)+A+list(bar(376-CW/2, (CH/2-63,CH/2-105), 11.7, 1.32, 1.5, seg_col))+[N, text(92-CW/2, CH/2-38, 6.6, 'velocity_scaled', 3.6, z=2)]+gear(0, -cy+17.5, 5.0, 3)
 def screen_def():
     x = 306-SW/2; f = lambda i: SH/2-(23+i*50)-18; return art(PAGE['nav'], 9, 5, ST)+[text(x-2,f(0),3.0,'velocity_scaled',3.6,align=2,z=2), text(x+8,f(1),3.0,'fuel',100,align=2,z=2), text(x+2,f(2),3.0,'engine_temp_1',1,align=2,z=2)]
 def hud_def():

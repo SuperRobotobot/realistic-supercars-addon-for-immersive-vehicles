@@ -25,7 +25,7 @@
   "axleRatio": 3.55,
   "dragCoefficient": 0.0505,
   "brakingFactor": 1.35,
-  "steeringForceFactor": 0.32,
+  "steeringForceFactor": -0.06,
   "overSteer": 0.35,
   "underSteer": 0.05,
   "hasRunningLights": true,
@@ -51,6 +51,12 @@
     [
      "minecraft:red_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_red"
+   ],
+   "secondaryTextColors": [
+    "FF3A24"
    ]
   },
   {
@@ -60,6 +66,12 @@
     [
      "minecraft:yellow_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_yellow"
+   ],
+   "secondaryTextColors": [
+    "FFD21F"
    ]
   },
   {
@@ -69,6 +81,12 @@
     [
      "minecraft:blue_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_blue"
+   ],
+   "secondaryTextColors": [
+    "3F8CFF"
    ]
   },
   {
@@ -78,6 +96,12 @@
     [
      "minecraft:light_gray_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_silver"
+   ],
+   "secondaryTextColors": [
+    "DCE8F6"
    ]
   },
   {
@@ -87,6 +111,12 @@
     [
      "minecraft:white_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_white"
+   ],
+   "secondaryTextColors": [
+    "F2F6FF"
    ]
   },
   {
@@ -96,6 +126,12 @@
     [
      "minecraft:green_dye:2"
     ]
+   ],
+   "constants": [
+    "apexsc_paint_racing"
+   ],
+   "secondaryTextColors": [
+    "2FD673"
    ]
   }
  ],
@@ -1210,7 +1246,7 @@
       "variable": "running_light",
       "axis": [
        0.0,
-       0.45,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1222,7 +1258,7 @@
       "variable": "headlight",
       "axis": [
        0.0,
-       0.0001,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1240,6 +1276,48 @@
       "offset": 0,
       "clampMin": 0,
       "clampMax": 1
+     },
+     {
+      "animationType": "rotation",
+      "variable": "running_light",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.34,
+       0.02,
+       0.01
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "headlight",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.16,
+       0.01,
+       0.005
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "brake",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1,
+       0.08,
+       0.03
+      ]
      }
     ],
     "blendableComponents": [
@@ -1462,7 +1540,7 @@
       "variable": "running_light",
       "axis": [
        0.0,
-       0.45,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1474,7 +1552,7 @@
       "variable": "headlight",
       "axis": [
        0.0,
-       0.0001,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1492,6 +1570,48 @@
       "offset": 0,
       "clampMin": 0,
       "clampMax": 1
+     },
+     {
+      "animationType": "rotation",
+      "variable": "running_light",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.34,
+       0.02,
+       0.01
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "headlight",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.16,
+       0.01,
+       0.005
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "brake",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1,
+       0.08,
+       0.03
+      ]
      }
     ],
     "blendableComponents": [
@@ -1591,7 +1711,7 @@
       "variable": "running_light",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1603,12 +1723,96 @@
       "variable": "headlight",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
       "clampMin": 0,
-      "clampMax": 0.8
+      "clampMax": 1
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_red",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.2275,
+       0.1412
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_yellow",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.8235,
+       0.1216
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_blue",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.2471,
+       0.549,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_silver",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.8627,
+       0.9098,
+       0.9647
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_white",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.949,
+       0.9647,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_racing",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.1843,
+       0.8392,
+       0.451
+      ]
      }
     ]
    },
@@ -1624,7 +1828,7 @@
       "variable": "running_light",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1636,12 +1840,96 @@
       "variable": "headlight",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
       "clampMin": 0,
-      "clampMax": 0.8
+      "clampMax": 1
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_red",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.2275,
+       0.1412
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_yellow",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.8235,
+       0.1216
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_blue",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.2471,
+       0.549,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_silver",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.8627,
+       0.9098,
+       0.9647
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_white",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.949,
+       0.9647,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_racing",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.1843,
+       0.8392,
+       0.451
+      ]
      }
     ]
    },
@@ -1657,7 +1945,7 @@
       "variable": "running_light",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
@@ -1669,12 +1957,96 @@
       "variable": "headlight",
       "axis": [
        0.0,
-       0.8,
+       1.0,
        0.0
       ],
       "offset": 0,
       "clampMin": 0,
-      "clampMax": 0.8
+      "clampMax": 1
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_red",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.2275,
+       0.1412
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_yellow",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       1.0,
+       0.8235,
+       0.1216
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_blue",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.2471,
+       0.549,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_silver",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.8627,
+       0.9098,
+       0.9647
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_white",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.949,
+       0.9647,
+       1.0
+      ]
+     },
+     {
+      "animationType": "rotation",
+      "variable": "apexsc_paint_racing",
+      "centerPoint": [
+       0,
+       0,
+       0
+      ],
+      "axis": [
+       0.1843,
+       0.8392,
+       0.451
+      ]
      }
     ]
    }
