@@ -1697,8 +1697,7 @@
     "fieldName": "License Plate",
     "defaultText": "APEX 001",
     "maxLength": 8,
-    "color": "15181C",
-    "lightsUp": true
+    "color": "15181C"
    }
   ],
   "sounds": [

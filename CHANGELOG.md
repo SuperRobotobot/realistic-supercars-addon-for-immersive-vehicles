@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.4 – See-through plates and panels fixed
+- You can no longer see the ground through the number plate when the lights are on.
+- The same bug is fixed on the dash screens, around the numbers.
+
 ## 1.3.3 – Number plate fix
 - The text on the number plate now fits on the plate. Before, the first and last letters hung in the air next to it.
 - Long plate texts shrink to fit.
