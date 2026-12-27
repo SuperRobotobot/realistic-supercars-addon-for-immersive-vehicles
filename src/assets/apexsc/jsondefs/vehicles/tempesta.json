@@ -52,6 +52,9 @@
      "minecraft:orange_dye:2"
     ]
    ],
+   "partTones": [
+    "_orange"
+   ],
    "constants": [
     "apexsc_paint_orange"
    ],
@@ -66,6 +69,9 @@
     [
      "minecraft:lime_dye:2"
     ]
+   ],
+   "partTones": [
+    "_green"
    ],
    "constants": [
     "apexsc_paint_verde"
@@ -82,6 +88,9 @@
      "minecraft:yellow_dye:2"
     ]
    ],
+   "partTones": [
+    "_yellow"
+   ],
    "constants": [
     "apexsc_paint_yellow"
    ],
@@ -96,6 +105,9 @@
     [
      "minecraft:white_dye:2"
     ]
+   ],
+   "partTones": [
+    "_white"
    ],
    "constants": [
     "apexsc_paint_white"
@@ -112,6 +124,9 @@
      "minecraft:black_dye:2"
     ]
    ],
+   "partTones": [
+    "_orange"
+   ],
    "constants": [
     "apexsc_paint_black"
    ],
@@ -126,6 +141,9 @@
     [
      "minecraft:purple_dye:2"
     ]
+   ],
+   "partTones": [
+    "_purple"
    ],
    "constants": [
     "apexsc_paint_purple"
@@ -229,6 +247,7 @@
     0.78
    ],
    "defaultPart": "apexsc:seat_sport_orange",
+   "toneIndex": 1,
    "interactableVariables": [
     [
      "door_left"
@@ -256,6 +275,7 @@
     0.78
    ],
    "defaultPart": "apexsc:seat_sport_orange",
+   "toneIndex": 1,
    "interactableVariables": [
     [
      "door_right"

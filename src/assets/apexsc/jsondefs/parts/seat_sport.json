@@ -62,6 +62,60 @@
      "minecraft:lime_dye:1"
     ]
    ]
+  },
+  {
+   "subName": "_yellow",
+   "name": "Carbon Bucket Seat - Yellow",
+   "extraMaterialLists": [
+    [
+     "minecraft:yellow_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_white",
+   "name": "Carbon Bucket Seat - White",
+   "extraMaterialLists": [
+    [
+     "minecraft:white_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_silver",
+   "name": "Carbon Bucket Seat - Silver",
+   "extraMaterialLists": [
+    [
+     "minecraft:light_gray_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_purple",
+   "name": "Carbon Bucket Seat - Purple",
+   "extraMaterialLists": [
+    [
+     "minecraft:purple_dye:1"
+    ]
+   ]
+  },
+  {
+   "subName": "_gold",
+   "name": "Carbon Bucket Seat - Gold",
+   "extraMaterialLists": [
+    [
+     "minecraft:orange_dye:2"
+    ]
+   ]
+  },
+  {
+   "subName": "_racing",
+   "name": "Carbon Bucket Seat - Racing Green",
+   "extraMaterialLists": [
+    [
+     "minecraft:green_dye:1"
+    ]
+   ]
   }
  ],
  "rendering": {

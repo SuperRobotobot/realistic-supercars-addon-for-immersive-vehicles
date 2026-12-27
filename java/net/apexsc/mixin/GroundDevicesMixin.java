@@ -14,22 +14,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** While {@link Ride} carries the car, the original pitch and roll steps stay off and wheels on a ramp still count as touching the ground. */
 @Mixin(value = VehicleGroundDeviceCollection.class, remap = false)
-public class GroundDevicesMixin implements Ride.State {
+public class GroundDevicesMixin implements Ride.Holder {
     @Shadow @Final private EntityVehicleF_Physics vehicle;
-    @Unique private boolean apexsc$held;
-    @Override public boolean apexsc$held() { return apexsc$held; }
-    @Override public void apexsc$held(boolean held) { apexsc$held = held; }
-
-    @Unique private boolean apexsc$clear;
-    @Override public boolean apexsc$clear() { return apexsc$clear; }
-    @Override public void apexsc$clear(boolean clear) { apexsc$clear = clear; }
+    @Unique private final Ride.State apexsc$state = new Ride.State();
+    @Override public Ride.State apexsc$state() { return apexsc$state; }
 
     @Inject(method = "performPitchCorrection", at = @At("HEAD"), cancellable = true)
-    private void apexsc$pitch(Point3D groundMotion, CallbackInfo ci) { if (apexsc$held) ci.cancel(); }
+    private void apexsc$pitch(Point3D groundMotion, CallbackInfo ci) { if (apexsc$state.held) ci.cancel(); }
 
     @Inject(method = "performRollCorrection", at = @At("HEAD"), cancellable = true)
-    private void apexsc$roll(Point3D groundMotion, CallbackInfo ci) { if (apexsc$held) ci.cancel(); }
+    private void apexsc$roll(Point3D groundMotion, CallbackInfo ci) { if (apexsc$state.held) ci.cancel(); }
 
     @Inject(method = "updateCollisions", at = @At("RETURN"))
-    private void apexsc$grounded(boolean updateTreads, CallbackInfo ci) { if (apexsc$held) Ride.ground(vehicle); }
+    private void apexsc$grounded(boolean updateTreads, CallbackInfo ci) { if (apexsc$state.held) Ride.ground(vehicle, !apexsc$state.flying); }
 }

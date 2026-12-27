@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0
+
+- **Drifting.** Hold **Space** (handbrake) while steering to kick the tail out, then let go of it and keep steering with the throttle on to hold the slide. Steer the other way to swing into the next drift, or let go of the steering to straighten up. The key can be changed under Controls ("Supercar handbrake / drift").
+- **Realistic tyre smoke** that billows, spreads and hangs in the air, instead of small grey puffs.
+- **Skid marks** stay on the road until you leave the world, dig up the road, or lay so much new rubber that the oldest marks make room.
+- **Ramps launch the car.** It takes off at the end of a ramp, a cliff or a sharp hilltop and flies, instead of sticking to the ground. Single steps are still smooth.
+- **Seats match the car's paint**, with six new seat colours: yellow, white, silver, purple, gold and racing green.
+
 ## 1.4.0 – Smooth driving and matching lights
 **Driving**
 - Cars drive over one-block steps, stairs and hills as if they were ramps, instead of jumping up and down.

@@ -1,0 +1,1 @@
+S=/tmp/claude-0/s/745219963350/scratchpad; cd $S; python3 dr.py $1 $2 > cli/p.txt; cd cli; ./go.sh 110 1 < p.txt; for i in d r; do python3 $S/dra.py run/$1$i.csv; done; grep "Apex Supercars:" -A4 run.log | head

@@ -35,6 +35,9 @@ CARS = dict(
 GLOW = dict(tempesta=dict(_orange='FF7A24',_verde='6CFF2E',_yellow='FFD21F',_white='F2F6FF',_black='FF7A24',_purple='A64DFF'),
  strale=dict(_red='FF3A24',_yellow='FFD21F',_blue='3F8CFF',_silver='DCE8F6',_white='F2F6FF',_racing='2FD673'),
  corvus=dict(_blue='4FA8FF',_carbon='DCE8F6',_red='FF3A24',_pearl='5C8CFF',_gold='FFB52E',_black='FF3A24'))
+SEAT = dict(tempesta=dict(_orange='orange',_verde='green',_yellow='yellow',_white='white',_black='orange',_purple='purple'),
+ strale=dict(_red='red',_yellow='yellow',_blue='blue',_silver='silver',_white='white',_racing='racing'), corvus=dict(_blue='blue',_carbon='silver',_red='red',_pearl='blue',_gold='gold',_black='red'))
+SEATS = dict(red=('Red','red'), orange=('Orange','orange'), blue=('Blue','blue'), tan=('Tan','brown'), green=('Green','lime'), yellow=('Yellow','yellow'), white=('White','white'), silver=('Silver','light_gray'), purple=('Purple','purple'), gold=('Gold','orange'), racing=('Racing Green','green'))
 tint = lambda v, c: dict(animationType='rotation', variable=v, centerPoint=[0,0,0], axis=list(c))              # on a light: adds this colour
 def ambient(n):
     """One switch per paint: every paint sets its own constant, which adds its colour to the light."""
@@ -85,7 +88,7 @@ def vehicle(n, C):
             if i == 0: w['turnsWithSteer'] = True
             parts.append(w)
     for sg, side in ((1,'left'),(-1,'right')):
-        p = dict(pos=r4((sg*.34*SC, .282*SC, -.10*SC)), types=['seat'], dismountPos=r4((sg*1.65,0,.1)), playerScale=[.78,.78,.78], defaultPart=f'{ID}:seat_sport{C["seat"]}', interactableVariables=[['door_'+side]])
+        p = dict(pos=r4((sg*.34*SC, .282*SC, -.10*SC)), types=['seat'], dismountPos=r4((sg*1.65,0,.1)), playerScale=[.78,.78,.78], defaultPart=f'{ID}:seat_sport{C["seat"]}', toneIndex=1, interactableVariables=[['door_'+side]])
         if sg > 0: p['isController'] = True
         parts.append(p)
     hw, L0, L1 = .98, -2.15, 2.15; cols = []; low = []
@@ -110,7 +113,7 @@ def vehicle(n, C):
     d = dict(general=dict(name=C['name'], description=C['desc'], health=400, materialLists=[['minecraft:iron_block:6','minecraft:glass_pane:6','minecraft:leather:6','minecraft:redstone:12',C['cube']]], repairMaterialLists=[['minecraft:iron_ingot:6']]),
      motorized=dict(emptyMass=s['mass'], fuelCapacity=9000, defaultFuelQty=4500, axleRatio=s['axle'], dragCoefficient=s['cd'], brakingFactor=1.35, steeringForceFactor=C['steer'], overSteer=.35 if n == 'strale' else .12, underSteer=.05 if n == 'strale' else .15,
       hasRunningLights=True, hasHeadlights=True, hasTurnSignals=True, halfHUDOnly=True, litVariable='running_light', panel='mts:default_car', hudTexture=f'{ID}:textures/hud.png', panelTextColor='E8ECF2', panelLitTextColor='FFB060', gearSequenceDuration=0, climbSpeed=.125, crashSpeedMin=22, crashSpeedMax=22.2, crashSpeedDestroyed=22.2),
-     definitions=[dict(subName=k, name=f'{C["name"]} - {t}', extraMaterialLists=[[f'minecraft:{dye}:2']], constants=[f'apexsc_paint{k}'], secondaryTextColors=[GLOW[n][k]]) for k, (t, dye) in C['subs'].items()],
+     definitions=[dict(subName=k, name=f'{C["name"]} - {t}', extraMaterialLists=[[f'minecraft:{dye}:2']], partTones=['_'+SEAT[n][k]], constants=[f'apexsc_paint{k}'], secondaryTextColors=[GLOW[n][k]]) for k, (t, dye) in C['subs'].items()],
      parts=parts, collisionGroups=groups, instruments=ins,
      customKeybinds=[dict(name='Left Door', keyIndex=1, action=dict(action='toggle', variable='door_left')), dict(name='Right Door', keyIndex=2, action=dict(action='toggle', variable='door_right'))],
      rendering=dict(modelType='obj', customVariables=['door_left','door_right'], animatedObjects=anim, lightObjects=lights,
@@ -142,13 +145,14 @@ def engine(e, E):
       engineWearFactor=.25, engineWinddownRate=12, fuelConsumption=s['fc'], superchargerFuelConsumption=s['sc'], superchargerEfficiency=s['eff'], gearRatios=g, upShiftRPM=[u]*n, downShiftRPM=[dn]*n),
      definitions=[dict(subName='', extraMaterialLists=[[]])], rendering=dict(modelType='obj', sounds=snd)))
 def wheel(n, mu, nm):
-    smoke = lambda v: dict(type='smoke', spawningOrientation='world', renderingOrientation='player', spawnEveryTick=True, quantity=2, duration=26, transparency=.40, toTransparency=.0001, scale=.5, toScale=2.2, color='E6E6E8', pos=[0,-.32,0], initialVelocity=[0,.02,0], spreadRandomness=[.05,.02,.05], activeAnimations=[vis(v), vis('ground_onground')])
+    smoke = lambda v: dict(type='generic', spawningOrientation='world', renderingOrientation='player', spawnEveryTick=True, quantity=1, duration=95, durationRandomness=35, transparency=.30, toTransparency=.0001, fadeInTransparencyTime=4, scale=5.0, toScale=34.0, ignoreCollision=True,
+        textureList=[f'{ID}:textures/particles/smoke_{i}.png' for i in range(6)], randomTexture=True, color='F2F2F4', pos=[0,-.22,0], initialVelocity=[0,.22,0], spreadRandomness=[.35,.12,.35], relativeInheritedVelocityFactor=[.22,0,.22], movementDuration=70, movementVelocity=[0,.0003,0], activeAnimations=[vis(v), vis('ground_onground')])
     dump(f'{A}/jsondefs/parts/wheel_{n}.json', dict(general=dict(name=nm+' Wheel', description='Forged alloy with carbon-ceramic disc and semi-slick tyre.', materialLists=[['minecraft:iron_ingot:3','minecraft:black_wool:2','minecraft:leather:2']], health=100),
      generic=dict(type='ground_wheel', width=.32, height=.748, mass=22), ground=dict(isWheel=True, width=.32, height=.748, flatHeight=.60, climbHeight=1.5, motiveFriction=mu, lateralFriction=1.15, wetFrictionPenalty=-.10, frictionModifiers=dict(snow=-.25, ice=-.45, sand=-.10, gravel=-.08)),
      definitions=[dict(subName='_'+k, name=f'{nm} Wheel - {k.title()}', extraMaterialLists=[[f'minecraft:{q}:1']]) for k, q in (('black','black_dye'),('silver','iron_nugget'),('bronze','copper_ingot'))], rendering=dict(modelType='obj', particles=[smoke('ground_skidding'), smoke('ground_slipping')])))
 def seat():
     dump(f'{A}/jsondefs/parts/seat_sport.json', dict(general=dict(name='Carbon Bucket Seat', description='Carbon shell, leather bolsters, four-point belts.', materialLists=[['minecraft:leather:3','minecraft:iron_ingot:1']], health=50), generic=dict(type='seat', width=.5, height=.5, mass=14), seat=dict(),
-     definitions=[dict(subName='_'+k, name=f'Carbon Bucket Seat - {k.title()}', extraMaterialLists=[[f'minecraft:{q}_dye:1']]) for k, q in dict(red='red', orange='orange', blue='blue', tan='brown', green='lime').items()], rendering=dict(modelType='obj')))
+     definitions=[dict(subName='_'+k, name=f'Carbon Bucket Seat - {t}', extraMaterialLists=[[f'minecraft:{q}_dye:{2 if k == "gold" else 1}']]) for k, (t, q) in SEATS.items()], rendering=dict(modelType='obj')))
 
 # ------------------------------------------------------------------ gauges + HUD
 def font(px, b=True):
@@ -172,7 +176,7 @@ def all_items():
     for n, C in CARS.items(): R += [(n+k, 'vehicles', n, k) for k in C['subs']]
     for e in ENG: R.append(('engine_'+e, 'parts', 'engine_'+e, ''))
     for n in CARS: R += [(f'wheel_{n}_{k}', 'parts', 'wheel_'+n, '_'+k) for k in ('black','silver','bronze')]
-    R += [(f'seat_sport_{k}', 'parts', 'seat_sport', '_'+k) for k in ('red','orange','blue','tan','green')]
+    R += [(f'seat_sport_{k}', 'parts', 'seat_sport', '_'+k) for k in SEATS]
     R += [(k, 'instruments', k, '') for k in ('tach_v12','tach_v8','tach_w16','speedo','gauges')]; return R
 if __name__ == '__main__':
     for n, C in CARS.items(): vehicle(n, C)

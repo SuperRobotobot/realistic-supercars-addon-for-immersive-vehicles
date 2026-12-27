@@ -24,5 +24,6 @@ if __name__ == '__main__':
     if k == 'wheel': process('parts', 'wheel_'+n, pm.wheel(n), RIMS, {}, 1024, ground=False, dist=.15)
     if k == 'seat':
         P = pm.seat(); P[0][1].data.transform(__import__('mathutils').Matrix.Translation((0,-.097,0)))      # origin = where the rider sits
-        process('parts', 'seat_sport', P, {'_red':dict(accent=(.42,.012,.012)),'_orange':dict(accent=(.62,.13,.01)),'_blue':dict(accent=(.02,.12,.45)),'_tan':dict(accent=(.38,.18,.06)),'_green':dict(accent=(.14,.42,.02))}, {}, 1024, ground=False, dist=.35)
+        process('parts', 'seat_sport', P, {'_red':dict(accent=(.42,.012,.012)),'_orange':dict(accent=(.62,.13,.01)),'_blue':dict(accent=(.02,.12,.45)),'_tan':dict(accent=(.38,.18,.06)),'_green':dict(accent=(.14,.42,.02)),
+            '_yellow':dict(accent=(.70,.42,.01)),'_white':dict(accent=(.62,.63,.64)),'_silver':dict(accent=(.28,.29,.31)),'_purple':dict(accent=(.25,.04,.45)),'_gold':dict(accent=(.40,.24,.05)),'_racing':dict(accent=(.012,.12,.05))}, {}, 1024, ground=False, dist=.35)
     if k == 'engine': process('parts', 'engine_'+n, pm.engine({'v12':6,'v8':4,'w16':8}[n]), {'':dict(accent={'v12':(.62,.13,.01),'v8':(.50,.012,.012),'w16':(.02,.17,.62)}[n])}, {}, 1024, ground=False, dist=.25)
