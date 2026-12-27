@@ -17,7 +17,7 @@ On a server, both files go on the server and on every player's client.
 | Corvus W-16 | 8.0L quad-turbo W16 | Conventional | AWD | 1.6 s | 404 km/h |
 
 Figures are simulated from the mod's force formulas and shown on the in-car speedometer scale. Immersive Vehicles moves cars more slowly through the world than the dial says (its speed factor setting).
-Each car has 6 paint schemes. Wheels (3 finishes), seats (5 colours) and engines can be swapped between cars.
+Each car has 6 paint schemes. Wheels (3 finishes), seats (11 colours, matched to the paint) and engines can be swapped between cars.
 
 ## Driving (Immersive Vehicles default keys)
 1. Place the car, right-click a door to open it, then right-click the seat.
@@ -25,6 +25,8 @@ Each car has 6 paint schemes. Wheels (3 finishes), seats (5 colours) and engines
 3. `R` shifts from neutral into drive (then automatic), `F` shifts down / to reverse.
 4. `W` throttle, `S` brake, `A`/`D` steer, `C` horn, `G` lights, `,` and `.` turn signals, `X` changes the view.
 5. `Numpad 0` / `Numpad 1` toggle the left / right door from inside.
+
+**Drift:** at 40 km/h or more, steer and tap Space (handbrake). Keep steering with W held to stay sideways, steer the other way to link drifts, let go of the steering to straighten.
 
 ## Crashes
 - Hitting a wall at about 80 km/h or more (on the speedometer) blows the car up. Slower hits don't damage it.

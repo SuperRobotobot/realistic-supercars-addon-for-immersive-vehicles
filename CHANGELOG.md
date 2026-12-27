@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.5.0
+## 1.5.0 – Drifting and jumps
 
 - **Drifting.** Hold **Space** (handbrake) while steering to kick the tail out, then let go of it and keep steering with the throttle on to hold the slide. Steer the other way to swing into the next drift, or let go of the steering to straighten up. The key can be changed under Controls ("Supercar handbrake / drift").
 - **Realistic tyre smoke** that billows, spreads and hangs in the air, instead of small grey puffs.
